@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kerstpiano</title>
-<meta name="claude:search" content="Een oefenapp om bekende kerstliedjes op piano of keyboard te leren spelen, gemaakt voor de iPad. Je kiest een liedje, oefent het in korte stukjes en ziet gekleurde noten van boven naar beneden op de toetsen van een groot klavier vallen, waarbij de lengte van een balk de duur van de noot toont. Er zijn drie standen (luisteren, stap voor stap en meespelen in een instelbaar tempo), een linkerhand voor gevorderden en sterren per speler. Op een website met microfoon luistert de app mee welke toetsen je aanslaat. Een aparte lesmodus met voorleesstem leert in tien lessen noten lezen, met uitleg over de handhouding, van midden-C tot een stukje bladmuziek. Je kunt ook kiezen voor een notenbalk met vioolsleutel en bassleutel om noten te leren lezen. Het ontwerp is een kerstnacht met twinkelende sterren en besneeuwde dennen. Lijkt op een rhythm game of een piano-tutor met vallende noten.">
+<meta name="claude:search" content="Een oefenapp om bekende kerstliedjes op een keyboard te leren spelen, gemaakt voor de iPad. Je kiest een liedje, oefent het in korte stukjes en ziet gekleurde noten van boven naar beneden op de toetsen van een groot klavier vallen, waarbij de lengte van een balk de duur van de noot toont. Er zijn drie standen (luisteren, stap voor stap en meespelen in een instelbaar tempo), een linkerhand voor gevorderden en sterren per speler. Op een website met microfoon luistert de app mee welke toetsen je aanslaat. Een aparte lesmodus met voorleesstem leert in tien lessen noten lezen, met uitleg over de handhouding, van centrale C tot een stukje bladmuziek. Je kunt ook kiezen voor een notenbalk met vioolsleutel en bassleutel om noten te leren lezen. Het ontwerp is een kerstnacht met twinkelende sterren en besneeuwde dennen. Lijkt op een rhythm game of een keyboard-tutor met vallende noten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&family=Noto+Music&display=swap" rel="stylesheet">
@@ -144,6 +144,7 @@ body.focus .ctrl{padding-top:max(10px,env(safe-area-inset-top))}
 .kw small{font-size:12px;font-weight:800;color:#666;height:14px}
 .kw.on{background:var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
 .kw.on .lt{background:#fff;color:#1b2a24}
+.kw.on small{color:#fff}
 .kw.bass{background:repeating-linear-gradient(135deg,var(--c) 0 12px,#fff 12px 22px)}
 .kw.bass .lt{background:#1b2a24;color:#fff}
 .kw.nx{box-shadow:inset 0 0 0 5px var(--c),inset 0 -6px 0 #ddd}
@@ -191,7 +192,7 @@ body.focus .ctrl{padding-top:max(10px,env(safe-area-inset-top))}
     </div>
   </section>
   <button class="learnband" id="toLearn">
-    <div><h3>Noten leren lezen</h3><p>Tien korte lessen, van de midden-C tot een stukje bladmuziek. Elke les is zo klaar.</p></div>
+    <div><h3>Noten leren lezen</h3><p>Tien korte lessen, van de centrale C tot een stukje bladmuziek. Elke les is zo klaar.</p></div>
     <svg viewBox="0 0 260 90" aria-hidden="true"><g stroke="#fff" stroke-width="1.6" opacity=".85"><path d="M0 20h260M0 32h260M0 44h260M0 56h260M0 68h260"/></g><g fill="#fff"><ellipse cx="60" cy="80" rx="8" ry="6" transform="rotate(-20 60 80)"/><ellipse cx="110" cy="74" rx="8" ry="6" transform="rotate(-20 110 74)"/><ellipse cx="160" cy="68" rx="8" ry="6" transform="rotate(-20 160 68)"/><ellipse cx="210" cy="62" rx="8" ry="6" transform="rotate(-20 210 62)"/></g><path d="M48 80h24" stroke="#fff" stroke-width="1.6"/><g stroke="#fff" stroke-width="1.8"><path d="M67 80V48M117 74V42M167 68V36M217 62V30"/></g></svg>
   </button>
   <section class="cards pad" id="cards"></section>
@@ -458,14 +459,14 @@ $('parts').addEventListener('click',e=>{
 
 function rebuild(){build();vt=0;show(0)}
 
-function renderKb(){$('kb').innerHTML=kbHTML(prof().lvl===2?48:60,84);measure()}
+function renderKb(){$('kb').innerHTML=kbHTML(48,84);measure()}
 function kbHTML(lo,hi){
   const wh=[],bl=[];
   for(let k=lo;k<=hi;k++){const s=k%12;if([1,3,6,8,10].includes(s))bl.push({k,after:wh.length});else wh.push(k)}
   const n=wh.length,w=100/n;
   return wh.map(k=>{
     const l=LET[[0,2,4,5,7,9,11].indexOf(k%12)];
-    return '<button class="kw" data-k="'+k+'" style="--c:'+COL[l]+'" aria-label="'+l+'"><span class="lt'+(DK[l]?' dk':'')+'">'+l+'</span><small>'+(k===60?'midden':'')+'</small></button>';
+    return '<button class="kw" data-k="'+k+'" style="--c:'+COL[l]+'" aria-label="'+l+'"><span class="lt'+(DK[l]?' dk':'')+'">'+l+'</span><small>'+(k===60?'centrale':'')+'</small></button>';
   }).join('')+bl.map(b=>'<button class="kb2" data-k="'+b.k+'" aria-label="zwarte toets" style="left:calc('+(b.after*w)+'% - '+(w*.3)+'% + 6px);width:calc('+(w*.6)+'% - 4px)"></button>').join('');
 }
 
@@ -817,13 +818,13 @@ function heard(m){
 const OCT=(a,b)=>{const r=[];for(let m=midiOf(a);m<=midiOf(b);m++)if(![1,3,6,8,10].includes(m%12))r.push(NAMES[m%12]+(Math.floor(m/12)-1));return r};
 const CPOS={60:1,62:2,64:3,65:4,67:5};
 const LESSONS=[
- {t:'Midden-C, D en E',k:'q',notes:OCT('C4','E4'),help:2,steps:[
+ {t:'Centrale C, D en E',k:'q',notes:OCT('C4','E4'),help:2,steps:[
   {s:'Ga rechtop zitten, in het midden voor het keyboard. Je voeten staan plat op de grond en je ellebogen hangen ontspannen langs je lichaam.',hl:[60]},
   {s:'Maak een bolle hand, alsof je een kleine appel vasthoudt. Je vingers zijn rond en je pols blijft recht. Je speelt met de toppen van je vingers.'},
   {s:'Je vingers hebben nummers. Je duim is 1, je wijsvinger 2, je middelvinger 3, je ringvinger 4 en je pink is 5.',f:CPOS},
-  {s:'Zoek de midden-C: de witte toets links van de twee zwarte toetsjes, in het midden van het keyboard. Zet je rechterduim, vinger 1, op de midden-C.',f:{60:1},hl:[60]},
+  {s:'Zoek de centrale C: de C die het dichtst bij het midden van je keyboard ligt, links van twee zwarte toetsjes. Op het scherm staat er het woordje centrale onder. Zet je rechterduim, vinger 1, op de centrale C.',f:{60:1},hl:[60]},
   {s:'Leg je andere vingers op de toetsen ernaast: vinger 2 op de D, 3 op de E, 4 op de F en 5 op de G. Dit is je vaste plek: de C-positie.',f:CPOS},
-  {s:'Op de notenbalk heeft de midden-C een eigen lijntje onder de balk. Speel hem met je duim.',n:['C4'],f:{60:1}},
+  {s:'Op de notenbalk heeft de centrale C een eigen lijntje onder de balk. Speel hem met je duim.',n:['C4'],f:{60:1}},
   {s:'De D hangt net onder de balk. Speel hem met vinger 2.',n:['C4','D4'],f:{60:1,62:2}},
   {s:'De E staat op de onderste lijn. Speel hem met vinger 3. Nu ga je oefenen!',n:['C4','D4','E4'],f:{60:1,62:2,64:3}}]},
  {t:'C, D en E zonder hulp',k:'q',notes:OCT('C4','E4'),help:0,steps:[
@@ -846,17 +847,17 @@ const LESSONS=[
   {s:'Boven de G gaan we verder. Voor deze noten schuift je hand een stukje naar rechts.',n:OCT('G4','C5')},
   {s:'De A staat in de tweede ruimte.',n:['A4']},
   {s:'De B staat op de middelste lijn. Vanaf de B wijzen de stokken van de noten naar beneden.',n:['B4']},
-  {s:'De hoge C staat in de derde ruimte. Hij klinkt als de midden-C, alleen hoger.',n:['C4','C5'],hl:[60,72]},
+  {s:'De hoge C staat in de derde ruimte. Hij klinkt als de centrale C, alleen hoger.',n:['C4','C5'],hl:[60,72]},
   {s:'Een ezelsbruggetje voor de vier ruimtes, van onder naar boven: F, A, C, E. Dat spelt FACE, Engels voor gezicht.',n:['F4','A4','C5','E5']}]},
  {t:'Van C tot C, zonder letters',k:'q',notes:OCT('C4','C5'),help:0,nolet:1,steps:[
-  {s:'Dit zijn alle acht noten van midden-C tot hoge C. Samen heet dat een octaaf.',n:OCT('C4','C5')},
+  {s:'Dit zijn alle acht noten van centrale C tot hoge C. Samen heet dat een octaaf.',n:OCT('C4','C5')},
   {s:'Op de toetsen staan nu geen letters meer. Zoek je weg met de zwarte toetsjes: de C ligt altijd links van een groepje van twee.',hl:[60,72]},
   {s:'Een ezelsbruggetje voor de vijf lijnen, van onder naar boven: E, G, B, D, F. Elke Goede Bakker Doet Fijn.',n:['E4','G4','B4','D5','F5']}]},
  {t:'Hoog in de balk',k:'q',notes:OCT('C5','A5'),help:0,nolet:1,steps:[
   {s:'Nu gaan we naar boven in de balk. Je rechterduim schuift naar de hoge C.',n:['C5'],f:{72:1}},
   {s:'De D staat op de vierde lijn, de E in de bovenste ruimte.',n:['D5','E5']},
   {s:'De F staat op de bovenste lijn en de G hangt boven de balk.',n:['F5','G5']},
-  {s:'De A heeft een hulplijntje boven de balk, net zoals de midden-C er een onder de balk heeft.',n:['C4','A5']}]},
+  {s:'De A heeft een hulplijntje boven de balk, net zoals de centrale C er een onder de balk heeft.',n:['C4','A5']}]},
  {t:'Hoe lang duurt een noot?',k:'r',steps:[
   {s:'Muziek heeft een tel, net als je hartslag: tik, tik, tik, tik. Een noot laat zien hoeveel tellen je hem vasthoudt.'},
   {s:'Een kwartnoot is dicht en heeft een stok. Hij duurt 1 tel.',dur:[1]},
@@ -868,9 +869,9 @@ const LESSONS=[
  {t:'Bassleutel voor de linkerhand',k:'q',clef:'f',notes:OCT('C3','C4'),help:1,steps:[
   {s:'Met je linkerhand speel je de lage noten. Die staan op een eigen balk, met de bassleutel ervoor.',staff:1},
   {s:'De twee puntjes van de bassleutel liggen om de F-lijn heen: de tweede lijn van boven.',n:['F3']},
-  {s:'Zet je linkerpink, vinger 5, op de C onder de midden-C. Je linkerduim komt dan op de G.',f:{48:5,50:4,52:3,53:2,55:1}},
+  {s:'Zet je linkerpink, vinger 5, op de C onder de centrale C. Je linkerduim komt dan op de G.',f:{48:5,50:4,52:3,53:2,55:1}},
   {s:'De C staat in de tweede ruimte, de D op de middelste lijn en de E in de derde ruimte.',n:['C3','D3','E3']},
-  {s:'Daarboven: F op de vierde lijn, G in de bovenste ruimte, A op de bovenste lijn, B erboven en de midden-C op een hulplijntje.',n:OCT('F3','C4')}]},
+  {s:'Daarboven: F op de vierde lijn, G in de bovenste ruimte, A op de bovenste lijn, B erboven en de centrale C op een hulplijntje.',n:OCT('F3','C4')}]},
  {t:'Bladmuziek: speel een stukje',k:'s',nolet:1,steps:[
   {s:'Bladmuziek lezen is noten lezen achter elkaar, van links naar rechts, net als een zin in een boek.',frag:['sti',0],lab:0},
   {s:'Kijk eerst naar de eerste noot en zet je hand op de goede plek. Bij Jingle Bells begint je middelvinger op de E.',frag:['jb',0],f:{64:3}},
@@ -933,7 +934,7 @@ function makeList(les,ph){
   return r.map(x=>({n:x}));
 }
 function keys(les){
-  const lo=les.clef==='f'?48:60;$('lkb').innerHTML=kbHTML(lo,lo+24);$('lkb').classList.toggle('nolet',!!les.nolet);
+  $('lkb').innerHTML=kbHTML(48,84);$('lkb').classList.toggle('nolet',!!les.nolet);
 }
 function openLesson(i){
   L.i=i;const les=LESSONS[i];L.phase='uitleg';L.step=0;L.q=null;L.hint=false;
