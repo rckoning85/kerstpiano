@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kerstpiano</title>
-<meta name="claude:search" content="Een oefenapp om bekende kerstliedjes op piano of keyboard te leren spelen, gemaakt voor de iPad. Je kiest een liedje, oefent het in korte stukjes en ziet gekleurde noten van boven naar beneden op de toetsen van een groot klavier vallen, waarbij de lengte van een balk de duur van de noot toont. Er zijn drie standen (luisteren, stap voor stap en meespelen in een instelbaar tempo), een linkerhand voor gevorderden en sterren per speler. Op een website met microfoon luistert de app mee welke toetsen je aanslaat. Een aparte lesmodus leert in tien stappen noten lezen, van midden-C tot een stukje bladmuziek. Je kunt ook kiezen voor een notenbalk met vioolsleutel en bassleutel om noten te leren lezen. Het ontwerp is een kerstnacht met twinkelende sterren en besneeuwde dennen. Lijkt op een rhythm game of een piano-tutor met vallende noten.">
+<meta name="claude:search" content="Een oefenapp om bekende kerstliedjes op piano of keyboard te leren spelen, gemaakt voor de iPad. Je kiest een liedje, oefent het in korte stukjes en ziet gekleurde noten van boven naar beneden op de toetsen van een groot klavier vallen, waarbij de lengte van een balk de duur van de noot toont. Er zijn drie standen (luisteren, stap voor stap en meespelen in een instelbaar tempo), een linkerhand voor gevorderden en sterren per speler. Op een website met microfoon luistert de app mee welke toetsen je aanslaat. Een aparte lesmodus met voorleesstem leert in tien lessen noten lezen, met uitleg over de handhouding, van midden-C tot een stukje bladmuziek. Je kunt ook kiezen voor een notenbalk met vioolsleutel en bassleutel om noten te leren lezen. Het ontwerp is een kerstnacht met twinkelende sterren en besneeuwde dennen. Lijkt op een rhythm game of een piano-tutor met vallende noten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&family=Noto+Music&display=swap" rel="stylesheet">
@@ -102,12 +102,21 @@ input[type=range]{width:150px;accent-color:var(--gold);height:32px}
 .qd{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:8px}
 .qd i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.18)}
 .qd i.ok{background:#7ee2a8}.qd i.no{background:#f39a4a}.qd i.now{box-shadow:0 0 0 3px var(--gold)}
-.lfb{position:absolute;left:50%;top:56px;transform:translateX(-50%);font:600 22px Fredoka,sans-serif;background:rgba(8,36,25,.9);border-radius:14px;padding:6px 16px;white-space:nowrap;pointer-events:none}
+.lfb{position:absolute;right:12px;top:10px;font:600 22px Fredoka,sans-serif;background:rgba(8,36,25,.9);border-radius:14px;padding:6px 16px;white-space:nowrap;pointer-events:none}
 .lfb:empty{display:none}
 .lbegin{position:absolute;left:50%;bottom:18px;transform:translateX(-50%)}
 .rbtns{flex:none;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px}
 .rbtns button{min-width:110px;min-height:64px;border-radius:18px;background:var(--pan2);font:600 22px Fredoka,sans-serif}
 .kb.nolet .lt{visibility:hidden}
+#learn .hint{white-space:normal;font-size:clamp(18px,2.2vw,22px);line-height:1.3;max-width:min(860px,calc(100% - 24px));padding:8px 14px;pointer-events:auto;cursor:pointer}
+#heardL{top:auto;bottom:12px}
+.ph{display:flex;gap:6px;margin-right:10px}
+.ph span{font-weight:800;font-size:14px;padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--mut)}
+.ph span.on{background:var(--gold);color:#3b2a00}
+.qd{align-items:center}
+.fing{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:#f6c445;color:#3b2a00;font:600 20px Fredoka,sans-serif;display:grid;place-items:center;z-index:3;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.lnav{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:10px}
+.lnav .lbegin{position:static;transform:none}
 .mic{position:relative;overflow:hidden;min-height:56px;align-self:center}
 .mic[aria-pressed=true]{color:#062b1c;background:#7ee2a8;box-shadow:none}
 .mic i{position:absolute;left:0;bottom:0;height:5px;width:0;background:#0b6b3f;transition:width .08s}
@@ -237,13 +246,14 @@ body.focus .ctrl{padding-top:max(10px,env(safe-area-inset-top))}
   <div class="bar pad">
     <button class="back" id="lback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="lbackT">Liedjes</span></button>
     <h2 id="ltitle">Noten leren lezen</h2>
+    <button class="tg" id="voice" aria-pressed="true">Voorlezen</button>
     <button class="tg mic" id="micL" aria-pressed="false"><i id="lvlL"></i><span id="micLT">Microfoon</span></button>
   </div>
   <section class="lessons pad" id="llist"></section>
   <section id="lplay" hidden>
     <div class="qd pad" id="qd"></div>
     <div class="stage">
-      <div class="fallw"><canvas id="lcv"></canvas><div class="hint" id="lprompt"></div><div class="heard" id="heardL" hidden></div><div class="lfb" id="lfb"></div><button class="big next lbegin" id="lbegin">Begin</button></div>
+      <div class="fallw"><canvas id="lcv"></canvas><div class="hint" id="lprompt"></div><div class="heard" id="heardL" hidden></div><div class="lfb" id="lfb"></div><div class="lnav"><button class="big sm" id="lprev" style="color:#fff">Terug</button><button class="big next lbegin" id="lbegin">Begin</button></div></div>
       <div class="rbtns" id="rbtns" hidden></div>
       <div class="kb" id="lkb"></div>
     </div>
@@ -333,7 +343,7 @@ const SONGS=[
 
 /* ---------- opslag ---------- */
 const KEY='kerstpiano.v1';
-let S={profiles:[{name:'Mama',lvl:1},{name:'Dochter',lvl:1}],cur:0,stars:{},tempo:50,sound:true,mode:'step',view:'fall',help:true};
+let S={profiles:[{name:'Mama',lvl:1},{name:'Dochter',lvl:1}],cur:0,stars:{},tempo:50,sound:true,mode:'step',view:'fall',help:true,voice:true};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.profiles)S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const prof=()=>S.profiles[S.cur];
@@ -773,7 +783,7 @@ function listen(){
   mic.hist.shift();mic.hist.push(r);
   if(rising)mic.onset=performance.now();
   if(r<mic.floor){mic.floor=mic.floor*.98+r*.02*3;mic.held=null;mic.cnt=0;return}
-  if(ac.currentTime<appUntil||(run&&run.mode==='listen'))return;
+  if(ac.currentTime<appUntil||(run&&run.mode==='listen')||V.busy())return;
   const f=pitch(mic.buf,ac.sampleRate);if(!f)return;
   const m=Math.round(69+12*Math.log2(f/440));
   if(m<45||m>90)return;
@@ -805,86 +815,202 @@ function heard(m){
 
 /* ---------- noten leren lezen ---------- */
 const OCT=(a,b)=>{const r=[];for(let m=midiOf(a);m<=midiOf(b);m++)if(![1,3,6,8,10].includes(m%12))r.push(NAMES[m%12]+(Math.floor(m/12)-1));return r};
+const CPOS={60:1,62:2,64:3,65:4,67:5};
 const LESSONS=[
- {t:'Midden-C, D en E',k:'q',notes:OCT('C4','E4'),help:2,tip:'De midden-C heeft een eigen lijntje onder de balk. De D hangt onder de balk, de E staat op de onderste lijn.'},
- {t:'C, D en E zonder hulp',k:'q',notes:OCT('C4','E4'),help:0,tip:'Nu zonder kleur en letter. Lijntje door de noot is C, eronder hangen is D, op de onderste lijn is E.'},
- {t:'F en G erbij',k:'q',notes:OCT('C4','G4'),nw:['F4','G4'],help:1,tip:'De F staat in de eerste ruimte, de G op de tweede lijn. De krul van de vioolsleutel draait om die G-lijn.'},
- {t:'C tot G zonder hulp',k:'q',notes:OCT('C4','G4'),help:0,tip:'C, D, E, F, G: elke stap omhoog op de balk is een witte toets naar rechts.'},
- {t:'A, B en hoge C',k:'q',notes:OCT('C4','C5'),nw:['A4','B4','C5'],help:1,tip:'De A staat in de tweede ruimte, de B op de middelste lijn en de hoge C in de derde ruimte.'},
- {t:'Van C tot C, zonder letters',k:'q',notes:OCT('C4','C5'),help:0,nolet:1,tip:'Alle noten van midden-C tot hoge C. Op de toetsen staan nu ook geen letters meer.'},
- {t:'Hoog in de balk',k:'q',notes:OCT('C5','A5'),help:0,nolet:1,tip:'D op de vierde lijn, E in de bovenste ruimte, F op de bovenste lijn, G erboven en A op een hulplijntje.'},
- {t:'Hoe lang duurt een noot?',k:'r',tip:'Een hele noot duurt 4 tellen, een halve noot 2, een halve met een punt 3, een kwartnoot 1 en een achtste noot een halve tel.'},
- {t:'Bassleutel voor de linkerhand',k:'q',clef:'f',notes:OCT('C3','C4'),help:1,tip:'In de bassleutel omsluiten de twee puntjes de F-lijn. De C staat in de tweede ruimte en de midden-C op een hulplijntje boven de balk.'},
- {t:'Bladmuziek: speel een stukje',k:'s',nolet:1,tip:'Speel een stukje uit een kerstliedje, alleen van de noten. Neem de tijd: niemand telt mee.'}
+ {t:'Midden-C, D en E',k:'q',notes:OCT('C4','E4'),help:2,steps:[
+  {s:'Ga rechtop zitten, in het midden voor het keyboard. Je voeten staan plat op de grond en je ellebogen hangen ontspannen langs je lichaam.',hl:[60]},
+  {s:'Maak een bolle hand, alsof je een kleine appel vasthoudt. Je vingers zijn rond en je pols blijft recht. Je speelt met de toppen van je vingers.'},
+  {s:'Je vingers hebben nummers. Je duim is 1, je wijsvinger 2, je middelvinger 3, je ringvinger 4 en je pink is 5.',f:CPOS},
+  {s:'Zoek de midden-C: de witte toets links van de twee zwarte toetsjes, in het midden van het keyboard. Zet je rechterduim, vinger 1, op de midden-C.',f:{60:1},hl:[60]},
+  {s:'Leg je andere vingers op de toetsen ernaast: vinger 2 op de D, 3 op de E, 4 op de F en 5 op de G. Dit is je vaste plek: de C-positie.',f:CPOS},
+  {s:'Op de notenbalk heeft de midden-C een eigen lijntje onder de balk. Speel hem met je duim.',n:['C4'],f:{60:1}},
+  {s:'De D hangt net onder de balk. Speel hem met vinger 2.',n:['C4','D4'],f:{60:1,62:2}},
+  {s:'De E staat op de onderste lijn. Speel hem met vinger 3. Nu ga je oefenen!',n:['C4','D4','E4'],f:{60:1,62:2,64:3}}]},
+ {t:'C, D en E zonder hulp',k:'q',notes:OCT('C4','E4'),help:0,steps:[
+  {s:'In echte muziekboeken hebben noten geen kleur. Je herkent ze aan hun plek op de balk.',n:['C4','D4','E4'],lab:0},
+  {s:'De C heeft een streepje door zijn buik. Dat is een hulplijntje.',n:['C4']},
+  {s:'De D hangt onder de onderste lijn, als een appel aan een tak.',n:['D4']},
+  {s:'De E zit precies op de onderste lijn, alsof hij erop geprikt is.',n:['E4']},
+  {s:'Hoe hoger de noot op de balk, hoe verder naar rechts op het keyboard. Je hand blijft op de C-positie.',n:['C4','D4','E4'],f:{60:1,62:2,64:3}}]},
+ {t:'F en G erbij',k:'q',notes:OCT('C4','G4'),nw:['F4','G4'],help:1,steps:[
+  {s:'De balk heeft vijf lijnen en daartussen vier ruimtes. Een noot staat op een lijn of in een ruimte.',n:['E4','F4']},
+  {s:'De F staat in de eerste ruimte, tussen de onderste twee lijnen. Speel hem met vinger 4.',n:['F4'],f:{65:4}},
+  {s:'De G staat op de tweede lijn. De krul van de vioolsleutel draait precies om die lijn. Daarom heet hij ook de G-sleutel.',n:['G4'],f:{67:5}},
+  {s:'Nu heb je vijf noten: C, D, E, F en G. Lijn, ruimte, lijn, ruimte, lijn. Een vinger per noot.',n:OCT('C4','G4'),f:CPOS}]},
+ {t:'C tot G zonder hulp',k:'q',notes:OCT('C4','G4'),help:0,steps:[
+  {s:'Gaan de noten omhoog op de balk, dan ga je naar rechts op het keyboard. Gaan ze omlaag, dan ga je naar links.',n:OCT('C4','G4')},
+  {s:'Een stapje op de balk, van een lijn naar de ruimte erboven, is de toets ernaast.',n:['E4','F4']},
+  {s:'Een sprongetje, van lijn naar lijn, slaat een toets over. Van E naar G bijvoorbeeld.',n:['E4','G4']},
+  {s:'Kijk dus niet alleen naar de noot, maar ook naar hoe ver hij van de vorige af staat.',n:['C4','E4','G4'],f:{60:1,64:3,67:5}}]},
+ {t:'A, B en hoge C',k:'q',notes:OCT('C4','C5'),nw:['A4','B4','C5'],help:1,steps:[
+  {s:'Boven de G gaan we verder. Voor deze noten schuift je hand een stukje naar rechts.',n:OCT('G4','C5')},
+  {s:'De A staat in de tweede ruimte.',n:['A4']},
+  {s:'De B staat op de middelste lijn. Vanaf de B wijzen de stokken van de noten naar beneden.',n:['B4']},
+  {s:'De hoge C staat in de derde ruimte. Hij klinkt als de midden-C, alleen hoger.',n:['C4','C5'],hl:[60,72]},
+  {s:'Een ezelsbruggetje voor de vier ruimtes, van onder naar boven: F, A, C, E. Dat spelt FACE, Engels voor gezicht.',n:['F4','A4','C5','E5']}]},
+ {t:'Van C tot C, zonder letters',k:'q',notes:OCT('C4','C5'),help:0,nolet:1,steps:[
+  {s:'Dit zijn alle acht noten van midden-C tot hoge C. Samen heet dat een octaaf.',n:OCT('C4','C5')},
+  {s:'Op de toetsen staan nu geen letters meer. Zoek je weg met de zwarte toetsjes: de C ligt altijd links van een groepje van twee.',hl:[60,72]},
+  {s:'Een ezelsbruggetje voor de vijf lijnen, van onder naar boven: E, G, B, D, F. Elke Goede Bakker Doet Fijn.',n:['E4','G4','B4','D5','F5']}]},
+ {t:'Hoog in de balk',k:'q',notes:OCT('C5','A5'),help:0,nolet:1,steps:[
+  {s:'Nu gaan we naar boven in de balk. Je rechterduim schuift naar de hoge C.',n:['C5'],f:{72:1}},
+  {s:'De D staat op de vierde lijn, de E in de bovenste ruimte.',n:['D5','E5']},
+  {s:'De F staat op de bovenste lijn en de G hangt boven de balk.',n:['F5','G5']},
+  {s:'De A heeft een hulplijntje boven de balk, net zoals de midden-C er een onder de balk heeft.',n:['C4','A5']}]},
+ {t:'Hoe lang duurt een noot?',k:'r',steps:[
+  {s:'Muziek heeft een tel, net als je hartslag: tik, tik, tik, tik. Een noot laat zien hoeveel tellen je hem vasthoudt.'},
+  {s:'Een kwartnoot is dicht en heeft een stok. Hij duurt 1 tel.',dur:[1]},
+  {s:'Een halve noot is open en heeft een stok. Hij duurt 2 tellen.',dur:[2]},
+  {s:'Een halve noot met een punt erachter duurt 3 tellen. De punt maakt een noot de helft langer.',dur:[3]},
+  {s:'Een hele noot is open en heeft geen stok. Hij duurt 4 tellen.',dur:[4]},
+  {s:'Een achtste noot heeft een vlaggetje aan zijn stok. Die is snel: een halve tel.',dur:[.5]},
+  {s:'Allemaal op een rij, van lang naar kort. Bij het oefenen hoor je eerst hoe lang de noot klinkt.',dur:[4,3,2,1,.5]}]},
+ {t:'Bassleutel voor de linkerhand',k:'q',clef:'f',notes:OCT('C3','C4'),help:1,steps:[
+  {s:'Met je linkerhand speel je de lage noten. Die staan op een eigen balk, met de bassleutel ervoor.',staff:1},
+  {s:'De twee puntjes van de bassleutel liggen om de F-lijn heen: de tweede lijn van boven.',n:['F3']},
+  {s:'Zet je linkerpink, vinger 5, op de C onder de midden-C. Je linkerduim komt dan op de G.',f:{48:5,50:4,52:3,53:2,55:1}},
+  {s:'De C staat in de tweede ruimte, de D op de middelste lijn en de E in de derde ruimte.',n:['C3','D3','E3']},
+  {s:'Daarboven: F op de vierde lijn, G in de bovenste ruimte, A op de bovenste lijn, B erboven en de midden-C op een hulplijntje.',n:OCT('F3','C4')}]},
+ {t:'Bladmuziek: speel een stukje',k:'s',nolet:1,steps:[
+  {s:'Bladmuziek lezen is noten lezen achter elkaar, van links naar rechts, net als een zin in een boek.',frag:['sti',0],lab:0},
+  {s:'Kijk eerst naar de eerste noot en zet je hand op de goede plek. Bij Jingle Bells begint je middelvinger op de E.',frag:['jb',0],f:{64:3}},
+  {s:'Kijk daarna steeds of de volgende noot omhooggaat, omlaaggaat of hetzelfde blijft.',frag:['jb',1]},
+  {s:'Eerst oefen je met de letters eronder, daarna zonder. Neem de tijd: niemand telt mee.'}]}
 ];
 const RVAL=[{d:4,a:'4'},{d:3,a:'3'},{d:2,a:'2'},{d:1,a:'1'},{d:.5,a:'½'}];
-const FRAG=[['jb',0],['jb',1],['wwy',0],['sti',0]];
-const L={i:0,q:null,list:[],pos:0,score:[],intro:true,hint:false,miss:0,lock:false};
+const tels=v=>v.d<1?'een halve tel':v.d===1?'1 tel':v.a+' tellen';
+const FRAG_O=[['jb',0],['jb',1]],FRAG_T=[['wwy',0],['sti',0],['den',0]];
+const PRAISE=['Goed zo!','Top!','Super!','Helemaal goed!','Knap gedaan!'];
+const L={i:0,q:null,list:[],pos:0,score:[],phase:'uitleg',step:0,hint:false,lock:false,help:0};
 const lcv=$('lcv'),lx=lcv.getContext('2d');
+
+/* voorlezen */
+const V={tts:null,voice:null,talking:false};
+V.busy=()=>V.talking||(window.speechSynthesis&&speechSynthesis.speaking);
+(async()=>{try{if(window.claude&&window.claude.use){const t=await window.claude.use('tts');if(t){V.tts=t;try{t.onState(({state})=>{V.talking=state==='speaking'})}catch(e){}}}}catch(e){}})();
+function pickVoice(){
+  if(!window.speechSynthesis)return;
+  const sc=v=>(/enhanced|verbeterd|premium|neural|natural/i.test(v.name)?4:0)+(/nl[-_]NL/i.test(v.lang)?2:0)+(v.localService?1:0);
+  const vs=speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a));
+  V.voice=vs[0]||null;
+}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(txt){
+  if(!S.voice||!txt)return;
+  const t=txt.replace(/½/g,'een halve');
+  if(V.tts){V.tts.speak(t,{language:'nl',voice:'airy',rate:1.05}).catch(()=>{});return}
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang=V.voice?V.voice.lang:'nl-NL';if(V.voice)u.voice=V.voice;u.pitch=1.3;u.rate=1.02;
+  speechSynthesis.speak(u);
+}
+function hush2(){try{V.tts&&V.tts.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+function setVoice(){$('voice').setAttribute('aria-pressed',S.voice)}
+$('voice').addEventListener('click',()=>{S.voice=!S.voice;save();setVoice();if(S.voice)speak('Ik lees voor!');else hush2()});
+$('lprompt').addEventListener('click',()=>speak($('lprompt').textContent));
+setVoice();
 
 function openLearn(){$('home').hidden=true;$('learn').hidden=false;showList()}
 $('toLearn').addEventListener('click',openLearn);
 function showList(){
-  L.q=null;$('lplay').hidden=true;$('llist').hidden=false;$('ltitle').textContent='Noten leren lezen';$('lbackT').textContent='Liedjes';
-  let next=LESSONS.findIndex((_,i)=>!starsOf('les',i));if(next<0)next=-1;
-  $('llist').innerHTML=LESSONS.map((l,i)=>'<button class="les'+(i===next?' tip':'')+'" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+l.t+'</span><small>'+starRow(starsOf('les',i))+(i===next?' volgende':'')+'</small></button>').join('');
+  hush2();L.q=null;$('lplay').hidden=true;$('llist').hidden=false;$('ltitle').textContent='Noten leren lezen';$('lbackT').textContent='Liedjes';
+  const next=LESSONS.findIndex((_,i)=>!starsOf('les',i));
+  $('llist').innerHTML=LESSONS.map((l,i)=>'<button class="les'+(i===next?' tip':'')+'" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+l.t+'</span><small>'+starRow(starsOf('les',i))+' '+l.steps.length+' stappen uitleg'+(i===next?' · volgende':'')+'</small></button>').join('');
 }
 $('llist').addEventListener('click',e=>{const b=e.target.closest('.les');if(b)openLesson(+b.dataset.i)});
 $('lback').addEventListener('click',()=>{
   if(!$('lplay').hidden){showList();return}
-  $('learn').hidden=true;$('home').hidden=false;renderHome();
+  hush2();$('learn').hidden=true;$('home').hidden=false;renderHome();
 });
 
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function makeList(les){
-  if(les.k==='r'){const r=[];for(let i=0;i<8;i++){let v;do v=RVAL[Math.floor(Math.random()*5)];while(r.length&&r[r.length-1]===v);r.push(v)}return r.map(v=>({r:v}))}
-  if(les.k==='s')return FRAG.map(([sid,pi])=>{const sg=SONGS.find(x=>x.id===sid);return{frag:parse(sg.parts[pi].m),name:sg.title}});
+function fragOf([sid,pi]){const sg=SONGS.find(x=>x.id===sid);return{frag:parse(sg.parts[pi].m),name:sg.title}}
+function makeList(les,ph){
+  const n=ph==='oefen'?6:8;
+  if(les.k==='r'){const r=[];for(let i=0;i<(ph==='oefen'?5:8);i++){let v;do v=RVAL[Math.floor(Math.random()*5)];while(r.length&&r[r.length-1]===v);r.push(v)}return r.map(v=>({r:v}))}
+  if(les.k==='s')return(ph==='oefen'?FRAG_O:FRAG_T).map(fragOf);
   const pool=[...les.notes,...(les.nw||[]),...(les.nw||[])],r=[];
-  for(let i=0;i<10;i++){let n;do n=pool[Math.floor(Math.random()*pool.length)];while(r.length&&r[r.length-1]===n);r.push(n)}
-  return r.map(n=>({n}));
+  for(let i=0;i<n;i++){let x;do x=pool[Math.floor(Math.random()*pool.length)];while(r.length&&r[r.length-1]===x);r.push(x)}
+  return r.map(x=>({n:x}));
+}
+function keys(les){
+  const lo=les.clef==='f'?48:60;$('lkb').innerHTML=kbHTML(lo,lo+24);$('lkb').classList.toggle('nolet',!!les.nolet);
 }
 function openLesson(i){
-  L.i=i;const les=LESSONS[i];L.intro=true;L.q=null;L.hint=false;
+  L.i=i;const les=LESSONS[i];L.phase='uitleg';L.step=0;L.q=null;L.hint=false;
   $('llist').hidden=true;$('lplay').hidden=false;$('ltitle').textContent=(i+1)+'. '+les.t;$('lbackT').textContent='Lessen';
-  $('lprompt').textContent=les.tip;$('lfb').textContent='';$('lbegin').hidden=false;$('qd').innerHTML='';
-  const kbOn=les.k!=='r';$('lkb').hidden=!kbOn;$('rbtns').hidden=kbOn;
-  if(kbOn){const lo=les.clef==='f'?48:60;$('lkb').innerHTML=kbHTML(lo,lo+24);$('lkb').classList.toggle('nolet',!!les.nolet)}
-  else $('rbtns').innerHTML=RVAL.slice().reverse().map(v=>'<button data-a="'+v.a+'">'+v.a+(v.d===1?' tel':v.d<1?' tel':' tellen')+'</button>').join('');
-  lDraw();
+  const kbOn=les.k!=='r';$('lkb').hidden=!kbOn;$('rbtns').hidden=true;
+  if(kbOn)keys(les);
+  showStep();
 }
+function phases(){
+  const ph=['uitleg','oefen','toets'],nm={uitleg:'Uitleg',oefen:'Oefenen',toets:'Toets'},cur=L.phase==='pauze'?'oefen':L.phase;
+  return '<div class="ph">'+ph.map(p=>'<span class="'+(p===cur?'on':'')+'">'+nm[p]+'</span>').join('')+'</div>';
+}
+function marks(){
+  const les=LESSONS[L.i],st=les.steps[L.step]||{};
+  $('lkb').querySelectorAll('.fing').forEach(e=>e.remove());
+  $('lkb').querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
+  if(L.phase!=='uitleg')return;
+  Object.entries(st.f||{}).forEach(([m,f])=>{const k=$('lkb').querySelector('[data-k="'+m+'"]');if(k)k.insertAdjacentHTML('beforeend','<span class="fing">'+f+'</span>')});
+  (st.hl||[]).forEach(m=>{const k=$('lkb').querySelector('[data-k="'+m+'"]');if(k)k.classList.add('on')});
+}
+function showStep(){
+  const les=LESSONS[L.i],st=les.steps[L.step],last=L.step===les.steps.length-1;
+  $('qd').innerHTML=phases()+les.steps.map((_,j)=>'<i class="'+(j<L.step?'ok':'')+(j===L.step?' now':'')+'"></i>').join('');
+  $('lprompt').textContent=st.s;$('lfb').textContent='';
+  $('lprev').hidden=L.step===0;$('lbegin').textContent=last?'Oefenen':'Volgende';$('lbegin').parentNode.hidden=false;$('rbtns').hidden=true;
+  if(les.k==='r')$('lkb').hidden=true;
+  marks();lDraw();speak(st.s);
+}
+$('lprev').addEventListener('click',()=>{if(L.phase==='uitleg'&&L.step>0){L.step--;showStep()}});
 $('lbegin').addEventListener('click',()=>{
-  audio();const les=LESSONS[L.i];L.list=makeList(les);L.orig=L.list.length;L.pos=0;L.score=[];L.miss=0;L.intro=false;$('lbegin').hidden=true;lNext(true);
+  audio();const les=LESSONS[L.i];
+  if(L.phase==='uitleg'){if(L.step<les.steps.length-1){L.step++;showStep();return}startRound('oefen');return}
+  if(L.phase==='pauze')startRound('toets');
 });
-function lNext(first){
-  if(!first)L.pos++;
-  if(L.pos>=L.list.length){lFinish();return}
+function startRound(ph){
+  const les=LESSONS[L.i];L.phase=ph;L.list=makeList(les,ph);L.orig=L.list.length;L.pos=-1;L.score=[];
+  L.help=ph==='oefen'?Math.min(2,(les.help||0)+1):(les.help||0);
+  $('lbegin').parentNode.hidden=true;$('rbtns').hidden=les.k!=='r';
+  if(les.k==='r')$('rbtns').innerHTML=RVAL.slice().reverse().map(v=>'<button data-a="'+v.a+'">'+v.a+(v.d<=1?' tel':' tellen')+'</button>').join('');
+  marks();
+  const intro=ph==='oefen'?'We gaan oefenen. Je krijgt nog een beetje hulp.':'Nu de toets. Laat maar zien wat je kunt!';
+  lNext(intro);
+}
+function lNext(intro){
+  L.pos++;
+  if(L.pos>=L.list.length){roundDone();return}
   L.q=L.list[L.pos];L.q.j=0;L.hint=false;L.lock=false;L.q.bad=0;
   const les=LESSONS[L.i];
-  $('lprompt').textContent=les.k==='r'?'Hoeveel tellen duurt deze noot?':les.k==='s'?L.q.name+': speel de noten van links naar rechts':mic.on?'Speel deze noot op je keyboard':'Welke toets hoort bij deze noot?';
-  $('lfb').textContent='';dots();lDraw();
+  const p=les.k==='r'?'Hoeveel tellen duurt deze noot?':les.k==='s'?L.q.name+': speel de noten van links naar rechts.':mic.on?'Speel deze noot op je keyboard.':'Welke toets hoort bij deze noot?';
+  $('lprompt').textContent=p;$('lfb').textContent='';dots();lDraw();
+  if(intro)speak(intro+' '+p);else if(les.k==='s')speak(p);
+  if(les.k==='r'&&L.phase==='oefen')setTimeout(()=>playDur(L.q.r),intro?2600:300);
 }
+function playDur(v){audio();const spb=.6,t0=ac.currentTime+.05;tone(67,t0,v.d*spb,.42);for(let i=0;i<Math.max(1,Math.ceil(v.d));i++)click(t0+i*spb,i===0)}
 function dots(){
-  $('qd').innerHTML=Array.from({length:L.orig},(_,i)=>'<i class="'+(L.score[i]===true?'ok':L.score[i]===false?'no':'')+(i===Math.min(L.pos,L.orig-1)&&L.pos<L.orig?' now':'')+'"></i>').join('');
+  $('qd').innerHTML=phases()+Array.from({length:L.orig},(_,i)=>'<i class="'+(L.score[i]===true?'ok':L.score[i]===false?'no':'')+(i===L.pos&&L.pos<L.orig?' now':'')+'"></i>').join('');
 }
 function want(){const q=L.q;return q.frag?midiOf(q.frag[q.j].n):midiOf(q.n)}
+function praise(){const t=PRAISE[Math.floor(Math.random()*PRAISE.length)];$('lfb').innerHTML='<span style="color:#7ee2a8">'+t+'</span>';speak(t)}
 function lAnswer(m,fromMic){
-  if(!L.q||L.lock||L.intro)return;
+  if(!L.q||L.lock||(L.phase!=='oefen'&&L.phase!=='toets'))return;
   const les=LESSONS[L.i];if(les.k==='r')return;
   const w=want(),ok=m===w||(fromMic&&Math.abs(m-w)===12);
   const key=$('lkb').querySelector('[data-k="'+w+'"]');
   if(ok){
     if(key){key.classList.add('good');setTimeout(()=>key.classList.remove('good'),300)}
-    if(L.q.frag){L.q.j++;L.hint=false;if(L.q.j<L.q.frag.length){lDraw();return}}
+    if(L.q.frag){L.q.j++;L.hint=false;$('lfb').textContent='';if(L.q.j<L.q.frag.length){lDraw();return}}
     L.lock=true;
     if(L.pos<L.orig&&L.score[L.pos]===undefined)L.score[L.pos]=L.q.frag?L.q.bad<=1:true;
-    $('lfb').innerHTML='<span style="color:#7ee2a8">Goed zo!</span>';dots();lDraw();
-    setTimeout(()=>lNext(),650);
+    praise();dots();lDraw();setTimeout(()=>lNext(),900);
   }else{
-    L.miss++;L.q.bad++;
+    L.q.bad++;
     const k=$('lkb').querySelector('[data-k="'+m+'"]');if(k){k.classList.remove('oops');void k.offsetWidth;k.classList.add('oops')}
     if(!L.q.frag&&L.pos<L.orig&&L.score[L.pos]===undefined){L.score[L.pos]=false;L.list.push({n:L.q.n})}
-    if(L.q.bad>=1){L.hint=true;const n=L.q.frag?L.q.frag[L.q.j].n:L.q.n;$('lfb').innerHTML='Kijk nog eens: dit is een <b style="color:'+COL[n[0]]+'">'+n[0]+'</b>';
-      if(key){key.classList.add('nx');setTimeout(()=>key.classList.remove('nx'),1600)}}
+    L.hint=true;const n=L.q.frag?L.q.frag[L.q.j].n:L.q.n;
+    $('lfb').innerHTML='Kijk nog eens: dit is een <b style="color:'+COL[n[0]]+'">'+n[0]+'</b>';speak('Kijk nog eens. Dit is een '+n[0]+'.');
+    if(key){key.classList.add('nx');setTimeout(()=>key.classList.remove('nx'),1600)}
     dots();lDraw();
   }
 }
@@ -895,26 +1021,35 @@ $('lkb').addEventListener('pointerdown',e=>{
   lAnswer(m,false);
 });
 $('rbtns').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||!L.q||L.lock||L.intro)return;audio();
+  const b=e.target.closest('button');if(!b||!L.q||L.lock)return;audio();
   const v=L.q.r;
   if(b.dataset.a===v.a){
     L.lock=true;if(L.pos<L.orig&&L.score[L.pos]===undefined)L.score[L.pos]=true;
-    $('lfb').innerHTML='<span style="color:#7ee2a8">Goed zo! '+v.a+(v.d<=1?' tel':' tellen')+'</span>';
-    const spb=.6,t0=ac.currentTime+.05;tone(67,t0,v.d*spb,.42);for(let i=0;i<Math.max(1,Math.ceil(v.d));i++)click(t0+i*spb,i===0);
-    dots();L.hint=true;lDraw();setTimeout(()=>lNext(),Math.max(900,v.d*600+300));
+    const t=PRAISE[Math.floor(Math.random()*PRAISE.length)];$('lfb').innerHTML='<span style="color:#7ee2a8">'+t+' '+tels(v)+'</span>';speak(t+' '+tels(v)+'.');
+    playDur(v);dots();L.hint=true;lDraw();setTimeout(()=>lNext(),Math.max(1500,v.d*600+700));
   }else{
-    L.miss++;if(L.pos<L.orig&&L.score[L.pos]===undefined){L.score[L.pos]=false;L.list.push({r:v})}
-    b.classList.remove('oops');void b.offsetWidth;b.style.animation='shake .3s';setTimeout(()=>b.style.animation='',320);
-    $('lfb').textContent='Nog niet. Kijk naar de kop, de stok en de punt.';dots();
+    if(L.pos<L.orig&&L.score[L.pos]===undefined){L.score[L.pos]=false;L.list.push({r:v})}
+    b.style.animation='shake .3s';setTimeout(()=>b.style.animation='',320);
+    $('lfb').textContent='Nog niet. Kijk naar de kop, de stok en de punt.';speak('Nog niet. Kijk naar de kop, de stok en de punt.');dots();
   }
-});
+}); 
+function roundDone(){
+  L.q=null;
+  if(L.phase==='oefen'){
+    L.phase='pauze';$('rbtns').hidden=true;
+    const t='Goed geoefend! Nu komt de toets, met minder hulp.';
+    $('lprompt').textContent=t;$('lfb').textContent='';$('lprev').hidden=true;$('lbegin').textContent='Naar de toets';$('lbegin').parentNode.hidden=false;
+    $('qd').innerHTML=phases();lDraw();speak(t);return;
+  }
+  lFinish();
+}
 function lFinish(){
-  L.q=null;const n=L.orig,g=L.score.filter(x=>x===true).length,pct=g/n;
+  const n=L.orig,g=L.score.filter(x=>x===true).length,pct=g/n;
   const st=pct>=.9?3:pct>=.7?2:1;setStars('les',L.i,st);
-  $('ldH').textContent=st===3?'Super gedaan!':st===2?'Goed gedaan!':'Les klaar!';
+  const h=st===3?'Super gedaan!':st===2?'Goed gedaan!':'Les klaar!',m=g+' van de '+n+' in een keer goed.'+(st<3?' Doe de les nog eens voor meer sterren.':'');
+  $('ldH').textContent=h;$('ldMsg').textContent=m;
   $('ldSt').innerHTML=[0,1,2].map(i=>STAR.replace('<svg','<svg class="'+(i<st?'on':'')+'"')).join('');
-  $('ldMsg').textContent=g+' van de '+n+' in een keer goed.'+(st<3?' Doe de les nog eens voor meer sterren.':'');
-  $('ldNext').hidden=L.i>=LESSONS.length-1;$('ldone').hidden=false;
+  $('ldNext').hidden=L.i>=LESSONS.length-1;$('ldone').hidden=false;speak(h+' '+m);
 }
 $('ldAgain').addEventListener('click',()=>{$('ldone').hidden=true;openLesson(L.i)});
 $('ldNext').addEventListener('click',()=>{$('ldone').hidden=true;openLesson(L.i+1)});
@@ -927,14 +1062,16 @@ function lDraw(){
   const d=window.devicePixelRatio||1;lcv.width=Math.round(r.width*d);lcv.height=Math.round(r.height*d);
   const c=lx;c.setTransform(d,0,0,d,0,0);const W=r.width,H=r.height;c.clearRect(0,0,W,H);
   const les=LESSONS[L.i],bass=les.clef==='f';
-  let items=[];
-  if(L.intro){
-    if(les.k==='q')items=les.notes.map(n=>({n,d:1,col:COL[n[0]],lab:n[0]}));
-    else if(les.k==='r')items=RVAL.map(v=>({n:'G4',d:v.d,col:'#fff',lab:v.a}));
-    else items=FRAG[0]&&parse(SONGS.find(x=>x.id===FRAG[0][0]).parts[FRAG[0][1]].m).map(x=>({n:x.n,d:x.d,col:'#fff'}));
+  let items=[];const help=L.help;
+  if(L.phase==='uitleg'||L.phase==='pauze'){
+    const st=L.phase==='uitleg'?les.steps[L.step]:{},colr=(les.help||0)>0&&st.col!==0,lab=st.lab!==0;
+    if(st.n)items=st.n.map(n=>({n,d:1,col:colr?COL[n[0]]:'#fff',lab:lab?n[0]:''}));
+    else if(st.dur)items=st.dur.map(d=>{const v=RVAL.find(x=>x.d===d);return{n:'B4',d,col:'#fff',lab:v.a+(d<=1?' tel':' tellen')}});
+    else if(st.frag)items=fragOf(st.frag).frag.map(x=>({n:x.n,d:x.d,col:'#fff',lab:lab?x.n[0]:''}));
+    if(!items.length&&!st.staff)return;
   }else if(L.q&&L.q.r)items=[{n:'B4',d:L.q.r.d,col:'#fff',lab:L.hint?L.q.r.a+(L.q.r.d<=1?' tel':' tellen'):''}];
-  else if(L.q&&L.q.frag)items=L.q.frag.map((x,j)=>({n:x.n,d:x.d,col:j<L.q.j?'#7ee2a8':'#fff',cur:j===L.q.j,lab:j===L.q.j&&L.hint?x.n[0]:'',fade:j<L.q.j}));
-  else if(L.q){const n=L.q.n,h=les.help;items=[{n,d:1,big:1,col:h?COL[n[0]]:'#fff',inl:h===2?n[0]:'',lab:L.hint?n[0]:'',cur:1}]}
+  else if(L.q&&L.q.frag)items=L.q.frag.map((x,j)=>({n:x.n,d:x.d,col:j<L.q.j?'#7ee2a8':'#fff',cur:j===L.q.j,lab:(L.phase==='oefen'||(j===L.q.j&&L.hint))?x.n[0]:'',fade:j<L.q.j}));
+  else if(L.q){const n=L.q.n;items=[{n,d:1,big:1,col:help?COL[n[0]]:'#fff',inl:help===2?n[0]:'',lab:L.hint?n[0]:'',cur:1}]}
   const single=items.length===1,sp=Math.max(12,Math.min(single?30:24,H/(single?9:10))),hs=sp/2;
   const bot=Math.round(H*.5+2*sp-(single?0:sp*.3)),ink='rgba(255,255,255,.88)';
   const yOf=st=>bass?bot-(st-18)*hs:bot-(st-30)*hs,mid=bass?22:34,lo=bass?18:30,hi=bass?26:38;
